@@ -1,0 +1,37 @@
+{
+	"name": "order-cabinet",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"test": "bun test",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+		"preview": "vite preview",
+		"invoices": "bun scripts/invoices.js",
+		"deploy": "vite build && cf deploy --prebuilt",
+		"prepare": "svelte-kit sync || echo ''"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-cloudflare": "^10.0.1",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@tailwindcss/vite": "^4.3.5",
+		"cf": "^1.2.0",
+		"svelte": "^5.62.0",
+		"svelte-check": "^4.8.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6",
+		"vite": "^8.4.4"
+	},
+	"dependencies": {
+		"@fontsource-variable/geist": "^5.3.1",
+		"@fontsource-variable/geist-mono": "^5.3.1",
+		"@fontsource-variable/source-serif-4": "^5.3.2",
+		"valibot": "^1.6.0"
+	}
+}

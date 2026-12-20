@@ -1,0 +1,23 @@
+node_modules
+
+# Output
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Local tools
+.claude
+
+# Vite
+vite.config.js.timestamp-*
