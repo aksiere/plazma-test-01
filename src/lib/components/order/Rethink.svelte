@@ -3,7 +3,7 @@
 
 	let { order } = $props()
 
-	const said = { replace: 'Вы взяли замену.', wait: 'Вы решили дождаться товара.' }
+	const said = { replace: 'Вы взяли замену.', wait: 'Вы решили дождаться товара.', remove: 'Вы убрали позицию из заказа.' }
 	let sending = $state(false)
 	let failure = $state('')
 

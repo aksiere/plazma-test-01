@@ -7,7 +7,7 @@
 	let { order } = $props()
 
 	const ready = $derived(order.items.filter(item => item.status === 'matched' || item.status === 'replaced'))
-	const open = $derived(order.items.filter(item => !ready.includes(item)))
+	const open = $derived(order.items.filter(item => !ready.includes(item) && item.status !== 'removed'))
 	// Why the total may still change, by the status of the open position.
 	const reasons = {
 		pending: 'Её цены ещё нет. Когда подберём товар, сумма изменится и мы обновим счёт.',

@@ -5,7 +5,7 @@
 export const stages = [
 	{ name: 'Заявка получена', ahead: 'Передадим менеджеру' },
 	{ name: 'Подбор товаров', ahead: 'Проверим наличие, покажем цены и сроки' },
-	{ name: 'Согласование', ahead: 'Если чего-то нет, предложим замену или подождать' },
+	{ name: 'Согласование', ahead: 'Если чего-то нет, предложим замену, подождать или убрать позицию' },
 	{ name: 'Отгрузка', ahead: 'Отправим товары после оплаты счёта' }
 ]
 
@@ -30,7 +30,8 @@ export const states = [
 const known = new Map(states.map(state => [state.id, state]))
 export const stateOf = id => known.get(id)
 
-// If we have the item, it goes into the order. If not, the buyer takes a replacement or waits.
+// If we have the item, it goes into the order. If not, the buyer takes a replacement, waits for it,
+// or removes it from the order.
 // Until they pay, they can change their mind. Anything absent here is refused.
 export const transitions = [
 	{ from: 'received', event: 'start', to: 'matching', by: 'company' },
@@ -38,6 +39,7 @@ export const transitions = [
 	{ from: 'matching', event: 'offer', to: 'choice', by: 'company' },
 	{ from: 'choice', event: 'replace', to: 'payment', by: 'buyer' },
 	{ from: 'choice', event: 'wait', to: 'waiting', by: 'buyer' },
+	{ from: 'choice', event: 'remove', to: 'payment', by: 'buyer' },
 	{ from: 'payment', event: 'rethink', to: 'choice', by: 'buyer' },
 	{ from: 'waiting', event: 'rethink', to: 'choice', by: 'buyer' },
 	{ from: 'waiting', event: 'arrive', to: 'payment', by: 'company' },
@@ -46,7 +48,7 @@ export const transitions = [
 ]
 
 // What the buyer can answer on the page. Paying goes through YooKassa, or the bank by the PDF.
-export const answers = ['replace', 'wait']
+export const answers = ['replace', 'wait', 'remove']
 
 export function advance(from, event, by) {
 	return transitions.find(move => move.from === from && move.event === event && move.by === by)?.to ?? null

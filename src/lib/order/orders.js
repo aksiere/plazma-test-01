@@ -1,4 +1,4 @@
-import supplied from './order.json'
+import supplied from './order.json' with { type: 'json' }
 
 const soon = '2-3 рабочих дня после оплаты'
 const later = '5-7 рабочих дней после оплаты'

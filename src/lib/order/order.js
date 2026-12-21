@@ -10,7 +10,7 @@ const included = item => item.status === 'matched' || item.status === 'replaced'
 function settle(item, answer) {
 	if (item.status !== 'offered' || !answer) return item
 	const { replacement, ...rest } = item
-	return answer === 'replace' ? { ...rest, ...replacement, status: 'replaced' } : { ...rest, status: 'waiting' }
+	return { ...rest, ...(answer === 'replace' && replacement), status: { replace: 'replaced', wait: 'waiting', remove: 'removed' }[answer] }
 }
 
 function invoiceOf(source, state, answer) {
@@ -38,6 +38,8 @@ export function buildOrder(number, given = null, online = null, now = Date.now()
 	const checking = due && online?.status === 'pending'
 	const items = source.items.map(item => settle(item, next && answer))
 	const ready = items.filter(included)
+	// A position the buyer removed stays in the list, so they see what became of it, but is no longer part of the order.
+	const kept = items.filter(item => item.status !== 'removed')
 	const offered = items.filter(item => item.status === 'offered')
 	const days = shippingDays(ready)
 	// Dates count from the payment. The written paid order was paid one working day ago, so its dates stay ahead.
@@ -67,7 +69,7 @@ export function buildOrder(number, given = null, online = null, now = Date.now()
 		payer: source.payer,
 		items,
 		readyCount: ready.length,
-		totalCount: items.length,
+		totalCount: kept.length,
 		totalKopecks: ready.length ? sum(ready) : null,
 		// What the total becomes if the buyer takes every replacement.
 		totalWithReplacementKopecks: offered.length ? sum(ready) + sum(offered.map(item => item.replacement)) : null,

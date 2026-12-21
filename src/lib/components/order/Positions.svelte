@@ -9,7 +9,8 @@
 		queued: { offer: 'Подбор ещё не начался', price: 'Цены пока нет' },
 		pending: { icon: 'search', offer: 'Ищем у поставщиков', price: 'Цена уточняется' },
 		offered: { icon: 'clock', offer: 'Нет в наличии, ждём ваш ответ', price: 'Пока не в счёте' },
-		waiting: { icon: 'clock', offer: 'Ждём поступления', price: 'Цену подтвердим' }
+		waiting: { icon: 'clock', offer: 'Ждём поступления', price: 'Цену подтвердим' },
+		removed: { offer: 'Вы убрали из заказа', price: 'Не в счёте' }
 	}
 	const columns = 'md:grid-cols-[1.5rem_minmax(0,1fr)_3.5rem_5.5rem_6rem]'
 	const term = 'pt-px text-xs/5 text-m'
@@ -24,6 +25,7 @@
 		{const gap = $derived(missing[item.status])}
 		<li class={[
 			'grid grid-cols-[1.5rem_minmax(0,1fr)_auto] gap-x-2 gap-y-2 px-3 py-4 md:gap-x-4',
+			item.status === 'removed' && 'text-m',
 			columns,
 			gap?.icon && 'my-2 rounded-lg border! border-dashed border-track! bg-0'
 		]}>
@@ -31,7 +33,7 @@
 
 			<dl class='grid grid-cols-[5.25rem_minmax(0,1fr)] gap-x-2 gap-y-1 max-md:col-span-2'>
 				<dt class={term}>Вы просили</dt>
-				<dd class={['wrap-anywhere', gap ? 'font-medium' : 'text-m']}>{glue(item.clientName)}</dd>
+				<dd class={['wrap-anywhere', gap && item.status !== 'removed' ? 'font-medium' : 'text-m']}>{glue(item.clientName)}</dd>
 				<dt class={term}>{gap ? 'Статус' : item.difference ? 'Замена' : 'Предлагаем'}</dt>
 				{#if gap}
 					<dd class='flex items-start gap-1.5 text-m'>

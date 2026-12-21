@@ -22,7 +22,7 @@ const written = {
 	done: { received: [10, '09:50'], started: [10, '10:30'], matched: [9, '16:40'], paid: [8, '11:05'], shipped: [6, '14:30'] }
 }
 
-const said = { replace: 'Вы взяли замену для позиции', wait: 'Вы решили дождаться позиции' }
+const said = { replace: 'Вы взяли замену для позиции', wait: 'Вы решили дождаться позиции', remove: 'Вы убрали из заказа позицию' }
 
 // What happened to the order, newest first. `by` says who did it: the buyer or the company.
 // `invoice` is the first invoice with its total, `answer` the buyer's live one, `online` their YooKassa payment.
@@ -43,7 +43,7 @@ export function historyOf(source, order, { invoice, answer, answeredAt, online, 
 		for (const item of missing) {
 			add(when('matched'), item.status === 'pending' || item.status === 'queued'
 				? `Позицию ${item.id} ещё ищем у поставщиков`
-				: `Позиции ${item.id} нет в наличии. Предложили замену или подождать поступления`)
+				: `Позиции ${item.id} нет в наличии. Предложили замену, подождать или убрать её`)
 		}
 	}
 	// A written answer came before the invoice that counts it.

@@ -1,5 +1,5 @@
 // Prints the PDF invoices in static/materials from the same data the pages use.
-// Run it after changing orders.js: bun run invoices
+// Run it after changing orders.js: npm run invoices
 // Needs Chrome or Edge. Set BROWSER if it is installed somewhere unusual.
 import { existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'

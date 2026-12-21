@@ -6,6 +6,7 @@
 
 	const missing = $derived(order.items.filter(item => !['matched', 'replaced'].includes(item.status)).map(item => item.clientName).join(', '))
 	const replaced = $derived(order.items.some(item => item.status === 'replaced'))
+	const removed = $derived(order.items.find(item => item.status === 'removed'))
 
 	// title: the quiet part, then the part that matters.
 	const copy = $derived({
@@ -19,7 +20,7 @@
 		},
 		choice: {
 			title: ['Одного товара нет,', 'нужно ваше решение'],
-			text: `Нет в наличии: ${missing}. Можно взять замену или подождать. Остальное уже готово.`
+			text: `Нет в наличии: ${missing}. Можно взять замену, подождать или убрать позицию. Остальное уже готово.`
 		},
 		waiting: {
 			title: ['Ждём поступления,', `готово ${order.readyCount} из ${order.totalCount}`],
@@ -27,7 +28,7 @@
 		},
 		payment: {
 			title: ['Всё готово,', 'ждём оплату'],
-			text: `${replaced ? 'Замена учтена' : 'Есть всё, что вы просили'}: в заказе ${positions(order.readyCount)}. Сумма больше не изменится.`
+			text: `${replaced ? 'Замена учтена' : removed ? `Без позиции «${removed.clientName}»` : 'Есть всё, что вы просили'}: в заказе ${positions(order.readyCount)}. Сумма больше не изменится.`
 		},
 		shipping: {
 			title: ['Счёт оплачен,', 'готовим к отгрузке'],

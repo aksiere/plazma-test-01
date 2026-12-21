@@ -12,7 +12,7 @@
 
 <script>
 	import Button from '../Button.svelte'
-	import { glue, money } from '#lib/format.js'
+	import { glue, money, positions } from '#lib/format.js'
 
 	let { order, item } = $props()
 
@@ -59,11 +59,16 @@
 	<span class='block text-m'>Поступит {item.expected}. Тогда подтвердим цену и обновим счёт.</span>
 {/snippet}
 
+{#snippet remove()}
+	<span class='block text-m text-pretty'>Заказ уйдёт без неё: {positions(order.readyCount)} на {money(order.totalKopecks)}. Счёт уже готов.</span>
+{/snippet}
+
 <form onsubmit={send} class='mt-3'>
 	<fieldset class='grid gap-2'>
 		<legend class='sr-only'>Что делать с позицией «{item.clientName}»</legend>
 		{@render option('replace', 'Взять замену', replacement)}
 		{@render option('wait', 'Дождаться нужного товара', wait)}
+		{@render option('remove', 'Убрать из заказа', remove)}
 	</fieldset>
 	<Button disabled={sending} class='mt-3 max-sm:w-full'>{sending ? 'Передаём ответ…' : 'Подтвердить выбор'}</Button>
 	<p role='alert' class='mt-2 text-wait empty:hidden'>{failure}</p>
